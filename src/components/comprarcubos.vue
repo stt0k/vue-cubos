@@ -10,10 +10,10 @@ const selectedCubo = ref(null)
 // Verificar autenticación al montar el componente (Primera verificacion)
 onMounted(async () => {
   if (!serviceCubos.isAuthenticated()) {
-    cargarCubos()
     router.push("/login");
     return;
   }
+  cargarCubos()
 });
 
 const cargarCubos = async () => {
@@ -29,7 +29,7 @@ const comprarCubo = async () => {
   }
 
   await serviceCubos.createCompra(selectedCubo.value);
-  router.push("/mis-apuestas");
+  router.push("/mis-cubos");
 };
 </script>
 
@@ -57,15 +57,14 @@ const comprarCubo = async () => {
               class="w-full px-4 py-3 bg-zinc-700/50 border border-zinc-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
               required
             >
-              <option value="">Selecciona el resultado</option>
-              <option v-for="cubo in cubos" :key="cubo" :value="cubo.idCubo">{{ cubo.nombre }}</option>
+              <option v-for="cubo in cubos" :key="cubo.idCubo" :value="cubo.idCubo">{{ cubo.nombre }}</option>
             </select>
           </div>
 
           <!-- Botones -->
           <div class="flex flex-col sm:flex-row gap-4 pt-6">
             <router-link
-              to="/mis-apuestas"
+              to="/mis-cubos"
               class="flex-1 bg-zinc-600 hover:bg-zinc-700 text-white px-6 py-3 rounded-lg text-lg font-medium transition-colors inline-flex items-center justify-center gap-2"
             >
               <svg

@@ -35,9 +35,11 @@ export class ServiceCubos {
   }
 
   async createCompra(compra) {
-    const request = "api/compra/insertarpedido";
-    const url = Global.URL_FUTBOL + request;
-    const response = await axios.post(url, compra);
+    const token = localStorage.getItem("token");
+    const headers = { Authorization: `Bearer ${token}` };
+    const request = "api/compra/insertarpedido/" + compra;
+    const url = Global.URL_AUTH + request;
+    const response = await axios.post(url, { headers });
     return response.data;
   }
 
