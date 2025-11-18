@@ -39,7 +39,7 @@ export class ServiceCubos {
     const headers = { Authorization: `Bearer ${token}` };
     const request = "api/compra/insertarpedido/" + compra;
     const url = Global.URL_AUTH + request;
-    const response = await axios.post(url, { headers });
+    const response = await axios.post(url, null, { headers });
     return response.data;
   }
 

@@ -5,7 +5,7 @@ import { serviceCubos } from "../services/Services.js";
 
 const router = useRouter();
 const cubos = ref([]);
-const selectedCubo = ref(null)
+const selectedCubo = ref(0)
 
 // Verificar autenticación al montar el componente (Primera verificacion)
 onMounted(async () => {
